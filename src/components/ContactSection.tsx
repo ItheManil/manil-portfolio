@@ -1,3 +1,4 @@
+import { cvFiles } from '@/lib/cv';
 import { useState } from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { motion } from 'framer-motion';
@@ -12,13 +13,6 @@ const makeContactSchema = (msg: { nameRequired: string; invalidEmail: string; me
     email: z.string().trim().email(msg.invalidEmail).max(255),
     message: z.string().trim().min(1, msg.messageRequired).max(2000),
   });
-
-// One CV per site language; the French file keeps its original URL so old links still work
-const cvFiles = {
-  en: { href: '/cv-manil-belkessam-en.pdf', name: 'CV-Manil-Belkessam-EN.pdf' },
-  fr: { href: '/cv-manil-belkessam.pdf', name: 'CV-Manil-Belkessam-FR.pdf' },
-  ar: { href: '/cv-manil-belkessam-ar.pdf', name: 'CV-Manil-Belkessam-AR.pdf' },
-} as const;
 
 const easeOut: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easeOut } } };

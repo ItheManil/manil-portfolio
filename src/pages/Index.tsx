@@ -25,11 +25,11 @@ const Index = () => {
           <main>
             <HeroSection />
             <Suspense fallback={null}>
+              <ProjectsSection />
               <AboutSection />
               <SkillsSection />
-              <EducationSection />
-              <ProjectsSection />
               <ExperienceSection />
+              <EducationSection />
               <ContactSection />
             </Suspense>
           </main>

@@ -73,7 +73,7 @@ const ProjectsSection = () => {
   const p = t.projects;
 
   return (
-    <section id="projects" className="py-16 md:py-24 relative z-10">
+    <section id="projects" className="scroll-mt-16 pt-10 pb-16 relative z-10">
       <div className="container mx-auto px-4 md:px-8">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} transition={{ staggerChildren: 0.1 }}>
           <motion.h2 variants={fadeUp} className="section-heading text-center mb-8 md:mb-12">{p.title}</motion.h2>
@@ -82,7 +82,7 @@ const ProjectsSection = () => {
           <motion.h3 variants={fadeUp} className="text-lg md:text-xl font-semibold text-foreground text-center mb-6">
             {p.professionalTitle}
           </motion.h3>
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto mb-12">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto mb-12">
             {p.professional.map((proj, i) => (
               <motion.div key={i} variants={i % 2 === 0 ? slideLeft : slideRight} className="glass-card-hover overflow-hidden flex flex-col">
                 {projectShots[proj.siteUrl] && (
@@ -117,7 +117,7 @@ const ProjectsSection = () => {
                     <TechLogo key={tech} name={tech} index={idx} />
                   ))}
                 </div>
-                <div className="flex gap-3 mt-auto">
+                <div className="flex flex-wrap gap-3 mt-auto">
                   <a
                     href={proj.siteUrl}
                     target="_blank"
@@ -143,10 +143,10 @@ const ProjectsSection = () => {
           </div>
 
           {/* Academic Projects */}
-          <motion.h3 variants={fadeUp} className="text-lg md:text-xl font-semibold text-foreground text-center mb-6">
+          <motion.h3 variants={fadeUp} id="academic" className="scroll-mt-24 text-lg md:text-xl font-semibold text-foreground text-center mb-6">
             {p.academicTitle}
           </motion.h3>
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto">
             {p.items.map((proj, i) => (
               <motion.div key={i} variants={i % 2 === 0 ? slideLeft : slideRight} className="glass-card-hover p-5 md:p-6 flex flex-col">
                 <div className="flex items-center gap-2 mb-3">

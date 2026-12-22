@@ -9,7 +9,7 @@ import flagUK from '@/assets/flag-uk.png';
 import flagFrance from '@/assets/flag-france.png';
 import flagAlgeria from '@/assets/flag-algeria.png';
 
-const sections = ['home', 'about', 'skills', 'education', 'projects', 'experience', 'contact'] as const;
+const sections = ['home', 'projects', 'about', 'skills', 'experience', 'education', 'contact'] as const;
 const langs: { code: Lang; label: string; flag: string }[] = [
   { code: 'en', label: 'EN', flag: flagUK },
   { code: 'fr', label: 'FR', flag: flagFrance },
