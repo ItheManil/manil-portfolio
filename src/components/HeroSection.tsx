@@ -2,16 +2,19 @@ import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { cvFiles } from '@/lib/cv';
 import portrait from '@/assets/profile-photo.jpeg';
+import reactLogo from '@/assets/react-logo.svg';
+import nodejsLogo from '@/assets/nodejs-logo.svg';
+import postgresqlLogo from '@/assets/postgresql-logo.svg';
 
 const layers = [
-  { name: 'React', color: '#53d9ef' },
-  { name: 'Node.js', color: '#9d8aff' },
-  { name: 'PostgreSQL', color: '#438bff' },
+  { name: 'React', logo: reactLogo, color: '#53d9ef' },
+  { name: 'Node.js', logo: nodejsLogo, color: '#9d8aff' },
+  { name: 'PostgreSQL', logo: postgresqlLogo, color: '#438bff' },
 ];
 
 function StackDiagram() {
   return (
-    <svg viewBox="0 0 460 360" aria-hidden="true" className="w-full" style={{ direction: "ltr" }}>
+    <svg viewBox="0 -8 460 380" aria-hidden="true" className="w-full" style={{ direction: "ltr" }}>
       <defs>
         <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="9" cy="9" r="1" fill="currentColor" opacity=".2" />
@@ -23,16 +26,12 @@ function StackDiagram() {
         <mask id="screen"><rect width="460" height="360" fill="url(#fade)" /></mask>
       </defs>
       <rect width="460" height="360" fill="url(#dots)" mask="url(#screen)" />
-      {layers.map(({ name, color }, i) => (
-        <g key={name} transform={`translate(165 ${94 + i * 85})`} stroke={color} className="stack-layer">
+      {layers.map(({ name, logo, color }, i) => (
+        <g key={name} transform={`translate(165 ${72 + i * 101})`} stroke={color} className="stack-layer">
           <path d="M-127 0 v13 l127 65 127-65 V0" fill={color} fillOpacity=".35" />
           <path d="M-127 0 0-65 127 0 0 65Z" fill="hsl(var(--background))" />
           <path d="M-127 0 0-65 127 0 0 65Z" fill={color} fillOpacity=".22" />
-          <g transform="matrix(1 .51 -1 .51 0 0)" fill="none" strokeWidth="2.5">
-            {i === 0 && <path d="M-32-24H32V24H-32Z M-32-12H32 M-21 0H-5V13H-21Z M3 0H21 M3 10H16" />}
-            {i === 1 && <path d="M-12-14-30 0-12 14 M12-14 30 0 12 14 M6-22-6 22" />}
-            {i === 2 && <path d="M-24-16a24 10 0 1 0 48 0a24 10 0 1 0-48 0V16a24 10 0 0 0 48 0V-16 M-24 0a24 10 0 0 0 48 0" />}
-          </g>
+          <image href={logo} x="-31" y="-19" width="62" height="62" />
           <path d="M127 0h30" />
           <circle cx="157" r="3" fill={color} />
           <text x="169" y="5" stroke="none" fill="currentColor" fontFamily="monospace" fontSize="16">{name}</text>
