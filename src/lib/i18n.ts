@@ -53,6 +53,10 @@ export const translations = {
     },
     education: {
       title: 'Education',
+      engineering: {
+        degree: 'Professional Engineering Program – Systems and Network Administration and Cybersecurity (ASRC)',
+        period: '2025 – Present',
+      },
       degree: 'Database Technician',
       period: '2022 - 2025',
       school: 'IBN ROCHD SUP',
@@ -192,6 +196,10 @@ export const translations = {
     },
     education: {
       title: 'Formation',
+      engineering: {
+        degree: 'Ingénieur Professionnel – Administration Systèmes, Réseaux et Cybersécurité (ASRC)',
+        period: '2025 – En cours',
+      },
       degree: 'Technicien en Bases de Données',
       period: '2022 - 2025',
       school: 'IBN ROCHD SUP',
@@ -331,6 +339,10 @@ export const translations = {
     },
     education: {
       title: 'التعليم',
+      engineering: {
+        degree: 'تكوين مهندس مهني – إدارة الأنظمة والشبكات والأمن السيبراني (ASRC)',
+        period: '2025 – حتى الآن',
+      },
       degree: 'تقني قواعد البيانات',
       period: '2022 - 2025',
       school: 'ابن رشد سوب',
